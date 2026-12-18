@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Count SQL (dbt models) in GitHub language stats
+*.sql linguist-detectable=true

@@ -1,0 +1,31 @@
+version: 2
+seeds:
+  - name: diabetes_value_set
+    description: >
+      The codes this project uses, checked against the codes and descriptions in the
+      Synthea data (not taken from memory). One row per code.
+    config:
+      column_types:
+        code: varchar
+    columns:
+      - name: value_set
+        tests:
+          - accepted_values:
+              values: ['diabetes', 'a1c_test', 'egfr_test', 'uacr_test', 'eye_exam']
+      - name: code
+        tests: [not_null, unique]
+  - name: denial_reasons
+    description: >
+      SIMULATED. Claim adjustment reason codes (CARC) used to give a share of claims a
+      made-up denial, with the share of denials assumed for each reason. Synthea has no denials.
+      Wording checked against the X12 CARC list should be confirmed before reuse.
+    config:
+      column_types:
+        assumed_share_of_denials: double
+    columns:
+      - name: carc_code
+        tests: [not_null, unique]
+      - name: front_end_preventable
+        tests:
+          - accepted_values:
+              values: ['yes', 'no']

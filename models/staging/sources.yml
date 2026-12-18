@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: synthea
+    description: Synthea CSVs loaded into DuckDB by load_raw.py. All patients are synthetic.
+    schema: raw
+    tables:
+      - name: patients
+      - name: encounters
+      - name: conditions
+      - name: observations
+      - name: procedures
+      - name: claims
+      - name: claims_transactions
+      - name: payers

@@ -1,0 +1,6 @@
+{"name":"Keep type 2 diabetes","gmf_version":2,"states":{
+ "Initial":{"type":"Initial","conditional_transition":[
+   {"transition":"Keep","condition":{"condition_type":"Active Condition","codes":[{"system":"SNOMED-CT","code":"44054006","display":"Diabetes mellitus type 2 (disorder)"}]}},
+   {"transition":"Terminal"}]},
+ "Keep":{"type":"Terminal"},
+ "Terminal":{"type":"Terminal"}}}

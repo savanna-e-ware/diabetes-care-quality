@@ -1,0 +1,79 @@
+version: 2
+models:
+  - name: stg_patients
+    description: One row per synthetic patient, with digits stripped from names.
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['F', 'M']
+      - name: source_batch
+        description: general = general-population sample; diabetes_enrichment = extra adults with type 2 diabetes.
+        tests:
+          - accepted_values:
+              values: ['general', 'diabetes_enrichment']
+  - name: stg_encounters
+    description: One row per visit.
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id
+      - name: encounter_class
+        tests:
+          - accepted_values:
+              values: ['ambulatory', 'wellness', 'outpatient', 'urgentcare', 'emergency', 'inpatient', 'home', 'virtual', 'snf', 'hospice']
+  - name: stg_conditions
+    description: One row per diagnosis recorded at a visit.
+    columns:
+      - name: patient_id
+        tests: [not_null]
+      - name: condition_code
+        tests: [not_null]
+  - name: stg_observations
+    description: One row per measurement or lab result. value_numeric is null when the result is text.
+    columns:
+      - name: patient_id
+        tests: [not_null]
+      - name: observation_code
+        tests: [not_null]
+  - name: stg_procedures
+    description: One row per procedure done at a visit.
+    columns:
+      - name: patient_id
+        tests: [not_null]
+  - name: stg_claims
+    description: One row per claim. encounter_id is the visit the claim bills for.
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: encounter_id
+        tests:
+          - relationships:
+              to: ref('stg_encounters')
+              field: encounter_id
+  - name: stg_claim_transactions
+    description: One row per claim line (charge, payment or transfer).
+    columns:
+      - name: transaction_id
+        tests: [not_null]
+      - name: claim_id
+        tests:
+          - relationships:
+              to: ref('stg_claims')
+              field: claim_id
+      - name: transaction_type
+        tests:
+          - accepted_values:
+              values: ['CHARGE', 'PAYMENT', 'TRANSFERIN', 'TRANSFEROUT']
+  - name: stg_payers
+    description: One row per insurer.
+    columns:
+      - name: payer_id
+        tests: [unique, not_null]

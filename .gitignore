@@ -1,0 +1,10 @@
+data/
+*.duckdb
+*.wal
+target/
+logs/
+.DS_Store
+.venv/
+.user.yml
+synthea_config/*.jar
+synthea_config/out_*/

@@ -1,0 +1,7 @@
+carc_code,description,category,front_end_preventable,assumed_share_of_denials
+CO-16,Claim/service lacks information or has submission/billing error(s),Missing or wrong information,yes,0.30
+CO-27,Expenses incurred after coverage terminated,Eligibility,yes,0.20
+CO-197,Precertification/authorization/notification/pre-treatment absent,Prior authorization,yes,0.20
+CO-50,Non-covered service because it is not deemed a medical necessity by the payer,Medical necessity,no,0.15
+CO-29,The time limit for filing has expired,Timely filing,no,0.10
+CO-18,Exact duplicate claim/service,Duplicate claim,no,0.05

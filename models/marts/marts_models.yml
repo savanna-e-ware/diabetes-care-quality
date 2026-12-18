@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: fct_a1c_measure
+    description: "B1-B3: HEDIS-style A1c testing and control rates (plus eye exam and kidney evaluation), overall, by age group and by gender."
+    columns:
+      - name: breakdown
+        tests:
+          - accepted_values:
+              values: ['All members', 'Age group', 'Gender']
+  - name: fct_care_gaps
+    description: "B4: the outreach list. One row per member with at least one open care gap, most urgent first."
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+      - name: outreach_priority
+        tests: [not_null]
+  - name: fct_cost_by_control
+    description: "B5: paid claims per member in the measurement year, by A1c control status and by open care gaps."
+  - name: fct_claims_payment
+    description: "B6: share of billed charges paid by the insurer, paid by the patient or adjusted, by payer."
+    columns:
+      - name: payer_name
+        tests: [unique, not_null]
+  - name: fct_ar_aging
+    description: "B7: money still owed, by who owes it and days since service."
+  - name: fct_denials
+    description: "B8 (SIMULATED): denial rate by reason and payer, dollars at stake, front-end preventable share."

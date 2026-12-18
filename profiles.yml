@@ -1,0 +1,7 @@
+diabetes_care_quality:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: synthea.duckdb
+      threads: 4

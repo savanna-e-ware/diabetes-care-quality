@@ -1,0 +1,7 @@
+value_set,code_system,code,description
+diabetes,SNOMED-CT,44054006,Diabetes mellitus type 2 (disorder)
+a1c_test,LOINC,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood
+egfr_test,LOINC,33914-3,Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M
+uacr_test,LOINC,14959-1,Microalbumin/Creatinine [Mass Ratio] in Urine
+eye_exam,SNOMED-CT,722161008,Diabetic retinal eye exam (procedure)
+eye_exam,SNOMED-CT,700070005,Optical coherence tomography of retina (procedure)
